@@ -175,20 +175,17 @@ const CAMPAIGN_UI = {
   'taco-bell-2026': {
     sub: 'Live Más · US',
     color: '#702382',
-    qrBg: '/campaigns/taco-bell/bg.svg',
-    idleFallback: '/campaigns/taco-bell/bg.svg',
-    slides: [
-      { headline: 'TACO BELL', sub: 'Instant Win · United States', src: '/campaigns/taco-bell/bg.svg' },
-      { headline: 'SCAN TO PLAY', sub: 'Verify with your US mobile', src: '/campaigns/taco-bell/bg.svg' },
-      { headline: 'WIN INSTANTLY', sub: 'Crunchwrap · Credit · More', src: '/campaigns/taco-bell/bg.svg' },
-    ],
+    idleVideo: '/campaigns/taco-bell/tbell.mp4',
+    idleFallback: '/campaigns/taco-bell/bg.jpg',
+    qrBg: '/campaigns/taco-bell/bg.jpg',
+    slides: [],
     faq: [
       { q: 'Campaign', a: 'Taco Bell Instant Win — US market. Buy a participating menu item.' },
       { q: 'Start date', a: '10 November 2026' },
       { q: 'End date', a: '31 December 2026' },
       { q: 'How to enter', a: 'Scan the PUK QR, enter a US mobile for OTP, select your menu item, and reveal.' },
       { q: 'Prizes', a: 'Free Crunchwrap Supreme or $5 Taco Bell Credit.' },
-      { q: 'On device', a: 'Idle shows Taco Bell art. Double tap for QR to /enter/taco-bell.' },
+      { q: 'On device', a: 'Idle loops Taco Bell video. Double tap for QR to /enter/taco-bell.' },
     ],
   },
   'hoka-2026': {

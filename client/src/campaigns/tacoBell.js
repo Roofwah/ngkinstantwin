@@ -6,9 +6,9 @@ export const TACO_BELL_VERIFICATION_METHOD = 'taco_bell_instant_win';
 
 export const TACO_BELL_PURPLE = '#702382';
 
-export const TACO_BELL_FORM_ART = '/campaigns/taco-bell/bg.svg';
+export const TACO_BELL_FORM_ART = '/campaigns/taco-bell/bg.jpg';
 
-export const TACO_BELL_LANDING_ART = '/campaigns/taco-bell/bg.svg';
+export const TACO_BELL_LANDING_ART = '/campaigns/taco-bell/bg.jpg';
 
 export const TACO_BELL_ITEMS = [
   'Crunchwrap Supreme',

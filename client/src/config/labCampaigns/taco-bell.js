@@ -41,8 +41,8 @@ export default {
   branding: {
     accentColor: '#702382',
     accentAlt: '#4a155c',
-    logoUrl: '/campaigns/taco-bell/bg.svg',
-    heroImageUrl: '/campaigns/taco-bell/bg.svg',
+    logoUrl: '/campaigns/taco-bell/bg.jpg',
+    heroImageUrl: '/campaigns/taco-bell/bg.jpg',
   },
   customerMessages: {
     ...DEFAULT_CUSTOMER_MESSAGES,
