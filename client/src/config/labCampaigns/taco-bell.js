@@ -20,8 +20,8 @@ export default {
   accessPointId: 'PUK-TACO-BELL-LAB',
   accessPoint: {
     qrId: 'PUK-TACO-BELL-LAB',
-    storeId: 'taco-bell-demo',
-    location: 'Taco Bell Demo · US',
+    storeId: 'taco-bell-newport-beach',
+    location: 'Newport Beach CA',
   },
   qualifyingPurchase: 'Buy a participating Taco Bell menu item',
   eligibleBrands: [

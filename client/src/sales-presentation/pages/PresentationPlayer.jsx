@@ -1,20 +1,55 @@
 import { useMemo, useEffect, useState, useCallback } from 'react';
 import { useParams } from 'react-router-dom';
 import PukModelViewer from '../puk3d/PukModelViewer';
-import { PREVIEW_CAMPAIGN, isPresentationCode } from '../config/previewCampaign';
+import {
+  isPresentationCode,
+  presentationCampaignsForKeys,
+  resolvePreviewCampaign,
+  ZITCHA_PRESENTATION_KEYS,
+} from '../config/previewCampaign';
 import PresentationUnavailable from './PresentationUnavailable';
 import ValuePropositionCycle from '../components/ValuePropositionCycle';
 import '../styles/presentation.css';
 import '../puk3d/pukModelViewer.css';
 
 /**
- * Isolated 3D PUK sales presentation.
- * Explore mode = looping six-part commercial typography (no modal / bullets).
- * Independent of DeviceSimulator / zitcha demo. No setDemoCampaign.
+ * Isolated 3D PUK sales presentation with Explore typography.
+ * - /demo/:code → single campaign from opaque hash
+ * - allowedCampaignKeys → partner switcher (Zitcha Loves + Taco Bell)
  */
-export default function PresentationPlayer() {
+export default function PresentationPlayer({
+  allowedCampaignKeys = null,
+} = {}) {
   const { code } = useParams();
+  const switcherCampaigns = useMemo(
+    () => (allowedCampaignKeys?.length
+      ? presentationCampaignsForKeys(allowedCampaignKeys)
+      : []),
+    [allowedCampaignKeys],
+  );
+  const isSwitcher = switcherCampaigns.length > 0;
+  const hashedCampaign = !isSwitcher && isPresentationCode(code)
+    ? resolvePreviewCampaign(code)
+    : null;
+
+  const [campaignKey, setCampaignKey] = useState(
+    () => switcherCampaigns[0]?.id || hashedCampaign?.id || null,
+  );
   const [exploreActive, setExploreActive] = useState(false);
+
+  const campaign = useMemo(() => {
+    if (isSwitcher) {
+      return switcherCampaigns.find((c) => c.id === campaignKey) || switcherCampaigns[0] || null;
+    }
+    return hashedCampaign;
+  }, [isSwitcher, switcherCampaigns, campaignKey, hashedCampaign]);
+
+  useEffect(() => {
+    if (!isSwitcher || !switcherCampaigns.length) return;
+    if (!switcherCampaigns.some((c) => c.id === campaignKey)) {
+      setCampaignKey(switcherCampaigns[0].id);
+    }
+  }, [isSwitcher, switcherCampaigns, campaignKey]);
 
   useEffect(() => {
     const prev = document.title;
@@ -47,17 +82,28 @@ export default function PresentationPlayer() {
   const startExplore = useCallback(() => setExploreActive(true), []);
   const stopExplore = useCallback(() => setExploreActive(false), []);
 
-  const screenMedia = useMemo(() => {
-    if (PREVIEW_CAMPAIGN.idleVideo) {
-      return { type: 'video', src: PREVIEW_CAMPAIGN.idleVideo, key: PREVIEW_CAMPAIGN.idleVideo };
-    }
-    if (PREVIEW_CAMPAIGN.idleFallback) {
-      return { type: 'image', src: PREVIEW_CAMPAIGN.idleFallback, key: PREVIEW_CAMPAIGN.idleFallback };
-    }
-    return { type: 'color', color: 0x050505, key: 'empty' };
+  const selectCampaign = useCallback((next) => {
+    if (!next?.id) return;
+    setCampaignKey(next.id);
+    setExploreActive(false);
   }, []);
 
-  if (!isPresentationCode(code)) {
+  const screenMedia = useMemo(() => {
+    if (!campaign) return { type: 'color', color: 0x050505, key: 'empty' };
+    if (campaign.idleVideo) {
+      return { type: 'video', src: campaign.idleVideo, key: campaign.idleVideo };
+    }
+    if (campaign.idleFallback) {
+      return { type: 'image', src: campaign.idleFallback, key: campaign.idleFallback };
+    }
+    return { type: 'color', color: 0x050505, key: 'empty' };
+  }, [campaign]);
+
+  if (!isSwitcher && !hashedCampaign) {
+    return <PresentationUnavailable />;
+  }
+
+  if (!campaign) {
     return <PresentationUnavailable />;
   }
 
@@ -71,9 +117,26 @@ export default function PresentationPlayer() {
               src="/puk/puk-logo.svg"
               alt="PUK"
             />
-            <p className="sp-header__example">
-              Demo: <span>{PREVIEW_CAMPAIGN.exampleLabel}</span>
-            </p>
+            {isSwitcher ? (
+              <div className="sp-header__switcher" role="tablist" aria-label="Demo campaign">
+                {switcherCampaigns.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={item.id === campaign.id}
+                    className={`sp-header__chip${item.id === campaign.id ? ' is-active' : ''}`}
+                    onClick={() => selectCampaign(item)}
+                  >
+                    {item.exampleLabel}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <p className="sp-header__example">
+                Demo: <span>{campaign.exampleLabel}</span>
+              </p>
+            )}
           </header>
 
           <div className="sp-stage" role="main">
@@ -107,4 +170,8 @@ export default function PresentationPlayer() {
       </div>
     </div>
   );
+}
+
+export function ZitchaPresentationPlayer() {
+  return <PresentationPlayer allowedCampaignKeys={ZITCHA_PRESENTATION_KEYS} />;
 }

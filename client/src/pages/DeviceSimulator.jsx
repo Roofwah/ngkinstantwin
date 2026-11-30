@@ -180,10 +180,10 @@ const CAMPAIGN_UI = {
     qrBg: '/campaigns/taco-bell/bg.jpg',
     slides: [],
     faq: [
-      { q: 'Campaign', a: 'Taco Bell Instant Win — US market. Buy a participating menu item.' },
+      { q: 'Campaign', a: 'Taco Bell Instant Win at Newport Beach CA — US market. Buy a participating menu item.' },
       { q: 'Start date', a: '10 November 2026' },
       { q: 'End date', a: '31 December 2026' },
-      { q: 'How to enter', a: 'Scan the PUK QR, enter a US mobile for OTP, select your menu item, and reveal.' },
+      { q: 'How to enter', a: 'Scan the PUK QR, enter a US mobile for OTP (same as Loves), select your menu item, and reveal.' },
       { q: 'Prizes', a: 'Free Crunchwrap Supreme or $5 Taco Bell Credit.' },
       { q: 'On device', a: 'Idle loops Taco Bell video. Double tap for QR to /enter/taco-bell.' },
     ],
@@ -285,26 +285,48 @@ const DEFAULT_CAMPAIGN = mergeCampaign({
   config: { themeColor: '#e86600' },
 });
 
-export default function DeviceSimulator({ lockedCampaignId = null } = {}) {
+const ZITCHA_CAMPAIGN_SEED = {
+  'loves-2026': {
+    id: 'loves-2026',
+    name: 'Loves Instant Win',
+    brand: 'Loves',
+    config: { themeColor: '#ed2224' },
+  },
+  'taco-bell-2026': {
+    id: 'taco-bell-2026',
+    name: 'Taco Bell Instant Win',
+    brand: 'Taco Bell',
+    config: { themeColor: '#702382', region: 'US' },
+  },
+};
+
+export default function DeviceSimulator({
+  lockedCampaignId = null,
+  allowedCampaignIds = null,
+} = {}) {
   const { hwId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
   const hw = getPukHardware(hwId);
   const SCREEN = hw.screen;
   const DEVICE_CODE = hw.deviceCode;
-  const campaignLocked = Boolean(lockedCampaignId);
+  const allowedIds = useMemo(() => {
+    if (Array.isArray(allowedCampaignIds) && allowedCampaignIds.length) {
+      return allowedCampaignIds;
+    }
+    if (lockedCampaignId) return [lockedCampaignId];
+    return null;
+  }, [allowedCampaignIds, lockedCampaignId]);
+  const campaignRestricted = Boolean(allowedIds?.length);
+  const campaignLocked = Boolean(allowedIds?.length === 1);
   const demoBasePath = location.pathname.startsWith('/zitcha/demo')
     ? '/zitcha/demo'
     : '/demo/device';
+  const initialCampaignId = allowedIds?.[0] || 'niterra-ngk-2026';
 
   const [campaign, setCampaign]       = useState(() => (
-    lockedCampaignId === 'loves-2026'
-      ? mergeCampaign({
-          id: 'loves-2026',
-          name: 'Loves Instant Win',
-          brand: 'Loves',
-          config: { themeColor: '#ed2224' },
-        })
+    ZITCHA_CAMPAIGN_SEED[initialCampaignId]
+      ? mergeCampaign(ZITCHA_CAMPAIGN_SEED[initialCampaignId])
       : DEFAULT_CAMPAIGN
   ));
   const [campaignOptions, setCampaignOptions] = useState([]);
@@ -323,10 +345,7 @@ export default function DeviceSimulator({ lockedCampaignId = null } = {}) {
   const [threeMounted, setThreeMounted] = useState(false);
   const [qrCanvasTick, setQrCanvasTick] = useState(0);
   const [enterUrl, setEnterUrl] = useState(
-    () => {
-      const startId = lockedCampaignId || 'niterra-ngk-2026';
-      return resolvePhoneEnterUrl(startId) || `${PROD_BASE}${campaignEnterPath(startId)}`;
-    },
+    () => resolvePhoneEnterUrl(initialCampaignId) || `${PROD_BASE}${campaignEnterPath(initialCampaignId)}`,
   );
 
   const pollRef      = useRef(null);
@@ -363,28 +382,31 @@ export default function DeviceSimulator({ lockedCampaignId = null } = {}) {
     getDeviceConfig(DEVICE_CODE)
       .then(async (data) => {
         if (cancelled) return;
-        if (campaignLocked && lockedCampaignId) {
+        if (campaignRestricted && allowedIds?.length) {
+          const available = (data.availableCampaigns || []).map((c) => mergeCampaign(c));
+          const filtered = allowedIds
+            .map((id) => (
+              available.find((c) => c.id === id)
+              || (ZITCHA_CAMPAIGN_SEED[id] ? mergeCampaign(ZITCHA_CAMPAIGN_SEED[id]) : null)
+            ))
+            .filter(Boolean);
+          const startId = allowedIds.includes(data.campaign?.id)
+            ? data.campaign.id
+            : allowedIds[0];
           try {
-            const switched = await setDemoCampaign(lockedCampaignId);
+            const switched = await setDemoCampaign(startId);
             if (cancelled) return;
             const next = switched.config?.campaign
               ? mergeCampaign(switched.config.campaign)
-              : mergeCampaign({
-                  id: lockedCampaignId,
-                  name: 'Loves Instant Win',
-                  brand: 'Loves',
-                  config: { themeColor: '#ed2224' },
-                });
+              : (filtered.find((c) => c.id === startId) || filtered[0]);
             setCampaign(next);
-            setCampaignOptions([next]);
+            setCampaignOptions(filtered.length ? filtered : [next]);
             return;
           } catch (err) {
-            console.warn('Locked campaign switch failed:', err.message);
-            const fallback = (data.availableCampaigns || []).find((c) => c.id === lockedCampaignId)
-              || { id: lockedCampaignId, name: 'Loves Instant Win', brand: 'Loves', config: { themeColor: '#ed2224' } };
-            const next = mergeCampaign(fallback);
+            console.warn('Restricted campaign switch failed:', err.message);
+            const next = filtered.find((c) => c.id === startId) || filtered[0] || DEFAULT_CAMPAIGN;
             setCampaign(next);
-            setCampaignOptions([next]);
+            setCampaignOptions(filtered.length ? filtered : [next]);
             return;
           }
         }
@@ -393,7 +415,7 @@ export default function DeviceSimulator({ lockedCampaignId = null } = {}) {
       })
       .catch((err) => console.warn('Device config load failed:', err.message));
     return () => { cancelled = true; };
-  }, [DEVICE_CODE, campaignLocked, lockedCampaignId]);
+  }, [DEVICE_CODE, campaignRestricted, allowedIds]);
 
   useEffect(() => {
     const path = campaignEnterPath(campaign.id);
@@ -812,6 +834,10 @@ export default function DeviceSimulator({ lockedCampaignId = null } = {}) {
 
   async function selectCampaign(c) {
     if (campaignLocked) {
+      setSettingsModalOpen(false);
+      return;
+    }
+    if (allowedIds?.length && !allowedIds.includes(c.id)) {
       setSettingsModalOpen(false);
       return;
     }

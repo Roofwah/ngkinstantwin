@@ -65,6 +65,44 @@
   color: #2e2e34;
 }
 
+.sp-header__switcher {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 75%;
+}
+
+.sp-header__chip {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(26, 26, 30, 0.1);
+  color: #4a4a52;
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.sp-header__chip.is-active {
+  background: #1a1a1e;
+  color: #f2f2f4;
+}
+
+.sp-header__chip:hover {
+  background: rgba(26, 26, 30, 0.18);
+}
+
+.sp-header__chip.is-active:hover {
+  background: #2a2a30;
+}
+
 .sp-stage {
   flex: 1;
   min-height: 0;

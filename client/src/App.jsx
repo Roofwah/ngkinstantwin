@@ -27,7 +27,7 @@ import AdminAudit from './pages/AdminAudit';
 import AdminReconciliation from './pages/AdminReconciliation';
 import AdminDemoControl from './pages/AdminDemoControl';
 import FulfilPrize from './pages/FulfilPrize';
-import PresentationPlayer from './sales-presentation/pages/PresentationPlayer';
+import PresentationPlayer, { ZitchaPresentationPlayer } from './sales-presentation/pages/PresentationPlayer';
 
 function RequireAdmin({ children }) {
   const token = localStorage.getItem('adminToken');
@@ -64,13 +64,14 @@ export default function App() {
         <Route path="/enter/polaris"        element={<PolarisInstantWinEnter />} />
         <Route path="/demo/device"         element={<DeviceSimulator />} />
         <Route path="/demo/device/:hwId"   element={<DeviceSimulator />} />
-        {/* Zitcha share link — Loves-only PUK simulator */}
-        <Route path="/zitcha/demo"         element={<DeviceSimulator lockedCampaignId="loves-2026" />} />
-        <Route path="/zitcha/demo/:hwId"   element={<DeviceSimulator lockedCampaignId="loves-2026" />} />
+        {/* Zitcha share — Explore PUK presentation (Loves + Taco Bell) */}
+        <Route path="/zitcha/demo"         element={<ZitchaPresentationPlayer />} />
+        <Route path="/zitcha/demo/:hwId"   element={<ZitchaPresentationPlayer />} />
         <Route path="/demo/zitcha"         element={<Navigate to="/zitcha/demo" replace />} />
         <Route path="/demo/zitcha/:hwId"   element={<Navigate to="/zitcha/demo" replace />} />
         <Route path="/demo/loves"          element={<Navigate to="/zitcha/demo" replace />} />
         <Route path="/demo/loves/:hwId"    element={<Navigate to="/zitcha/demo" replace />} />
+        {/* Device simulator (full) still at /demo/device */}
         {/* Sales presentation (isolated) — /demo/{opaque hash}; after static demo routes */}
         <Route path="/demo/:code"          element={<PresentationPlayer />} />
         <Route path="/lab"                 element={<Lab />} />

@@ -16,7 +16,7 @@ function isTacoBellVerificationMethod(method) {
 
 function tacoBellStoreName(campaign, deviceRow) {
   // Campaign venue first — demo PUK device may still be labelled Cotswold
-  return campaign?.config?.defaultStoreName || deviceRow?.storeName || 'Taco Bell Demo';
+  return campaign?.config?.defaultStoreName || deviceRow?.storeName || 'Taco Bell Newport Beach CA';
 }
 
 function normaliseReceiptTail(raw) {
@@ -38,7 +38,7 @@ function validateTacoBellEntryPayload(body, campaign, deviceRow, allowedItems) {
   }
 
   const today = new Date().toISOString().slice(0, 10);
-  const storeCode = deviceRow?.storeCode || campaign?.config?.defaultStoreCode || 'taco-bell-demo';
+  const storeCode = deviceRow?.storeCode || campaign?.config?.defaultStoreCode || 'taco-bell-newport-beach';
 
   return {
     errors,

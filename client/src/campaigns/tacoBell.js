@@ -18,7 +18,7 @@ export const TACO_BELL_ITEMS = [
   'Nachos',
 ];
 
-export const TACO_BELL_DEFAULT_STORE = 'Taco Bell Demo';
+export const TACO_BELL_DEFAULT_STORE = 'Taco Bell Newport Beach CA';
 
 export const TACO_BELL_REGION = 'US';
 
