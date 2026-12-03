@@ -491,6 +491,7 @@ const DEMO_CAMPAIGNS = [
       formArtUrl: '/campaigns/monster/bg.jpg',
       landingHeroUrl: '/campaigns/monster/bg.jpg',
       heroImageUrl: '/campaigns/monster/bg.jpg',
+      idleVideoUrl: '/campaigns/monster/monster.mp4',
       idleFallbackUrl: '/campaigns/monster/bg.jpg',
       qrBgUrl: '/campaigns/monster/bg.jpg',
       demoControl: {

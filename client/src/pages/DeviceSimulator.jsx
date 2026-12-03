@@ -173,6 +173,20 @@ const CAMPAIGN_UI = {
       { q: 'On device', a: 'Idle shows Hankook art. Double tap for QR to /enter/hankook.' },
     ],
   },
+  'monster-2026': {
+    sub: 'Monster Instant Win · AU',
+    color: '#95D600',
+    idleVideo: '/campaigns/monster/monster.mp4',
+    idleFallback: '/campaigns/monster/bg.jpg',
+    qrBg: '/campaigns/monster/bg.jpg',
+    slides: [],
+    faq: [
+      { q: 'Campaign', a: 'Monster Instant Win — Australia. Buy a participating Monster product.' },
+      { q: 'How to enter', a: 'Scan the PUK QR, enter an Australian mobile for OTP, select your product, and reveal.' },
+      { q: 'Prizes', a: 'Free Monster Energy or Monster merchandise.' },
+      { q: 'On device', a: 'Idle loops the Monster video. Double tap for QR to /enter/monster.' },
+    ],
+  },
   'taco-bell-2026': {
     sub: 'Live Más · US',
     color: '#702382',
