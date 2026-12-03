@@ -2,6 +2,7 @@ import niterraRepco from './niterra-repco';
 import fordDisplayLab from './ford-display-lab';
 import hankook from './hankook';
 import tacoBell from './taco-bell';
+import monster from './monster';
 import polaris from './polaris';
 
 /** Registry of lab presenter configs — add one file per promotional program. */
@@ -10,6 +11,7 @@ const LAB_CAMPAIGNS = {
   'ford-display-lab': fordDisplayLab,
   hankook,
   'taco-bell': tacoBell,
+  monster,
   polaris,
 };
 

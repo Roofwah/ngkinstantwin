@@ -157,6 +157,7 @@ const { polarisDemoPrizes } = require('./lib/polarisCampaign');
 const { castrolDemoPrizes } = require('./lib/castrolCampaign');
 const { smirnoffDemoPrizes } = require('./lib/smirnoffCampaign');
 const { tacoBellDemoPrizes } = require('./lib/tacoBellCampaign');
+const { monsterDemoPrizes } = require('./lib/monsterCampaign');
 
 const DEMO_CAMPAIGNS = [
   {
@@ -463,6 +464,45 @@ const DEMO_CAMPAIGNS = [
     },
   },
   {
+    id: 'monster-2026',
+    name: 'Monster Instant Win',
+    brand: 'Monster',
+    tagline: 'Unleash the Beast — Instant Win',
+    mechanic: 'Buy a participating Monster product and enter',
+    startDate: '2026-12-03',
+    endDate: '2026-12-31',
+    config: {
+      themeColor: '#95D600',
+      region: 'AU',
+      entryVariant: 'monster-instant-win',
+      entryPath: '/enter/monster',
+      verificationMethod: 'monster_instant_win',
+      eligibleBrands: [
+        'Monster Energy',
+        'Monster Ultra',
+        'Monster Zero Sugar',
+        'Monster Juice',
+        'Monster Rehab',
+      ],
+      defaultStoreName: 'Monster Energy Australia',
+      defaultStoreCode: 'monster-australia',
+      defaultStoreLocation: 'Australia',
+      retailer: 'Monster Energy',
+      formArtUrl: '/campaigns/monster/bg.jpg',
+      landingHeroUrl: '/campaigns/monster/bg.jpg',
+      heroImageUrl: '/campaigns/monster/bg.jpg',
+      idleFallbackUrl: '/campaigns/monster/bg.jpg',
+      qrBgUrl: '/campaigns/monster/bg.jpg',
+      demoControl: {
+        enabled: true,
+        winEvery: 1,
+        sweepstakesOnLose: false,
+        claimOffset: 0,
+        prizes: monsterDemoPrizes(),
+      },
+    },
+  },
+  {
     id: 'guinness-2026',
     name: 'Guinness Instant Win',
     brand: 'Guinness',
@@ -684,7 +724,14 @@ for (const c of DEMO_CAMPAIGNS) {
                         claimOffset: prev.demoControl?.claimOffset || 0,
                       },
                     }
-                  : c.id === 'guinness-2026' && c.config.demoControl
+                  : c.id === 'monster-2026' && c.config.demoControl
+                    ? {
+                        demoControl: {
+                          ...c.config.demoControl,
+                          claimOffset: prev.demoControl?.claimOffset || 0,
+                        },
+                      }
+                    : c.id === 'guinness-2026' && c.config.demoControl
                     ? {
                         demoControl: {
                           ...c.config.demoControl,
@@ -715,6 +762,7 @@ for (const c of DEMO_CAMPAIGNS) {
     'audi-2026',
     'hankook-2026',
     'taco-bell-2026',
+    'monster-2026',
     'guinness-2026',
     'loves-2026',
     'polaris-2026',

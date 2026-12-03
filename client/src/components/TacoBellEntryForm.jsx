@@ -4,7 +4,6 @@ import TacoBellEntryShell from './TacoBellEntryShell';
 import StaffWinCode from './StaffWinCode';
 import {
   TACO_BELL_REGION,
-  TACO_BELL_VERIFICATION_METHOD,
   tacoBellItems,
   tacoBellLandingArt,
   tacoBellStoreName,
@@ -31,6 +30,13 @@ export default function TacoBellEntryForm({ campaign, onComplete }) {
   const items = tacoBellItems(campaign);
   const storeName = tacoBellStoreName(campaign);
   const region = campaignRegion(campaign?.config?.region ? campaign : { config: { region: TACO_BELL_REGION } });
+  const brand = campaign?.brand || 'Taco Bell';
+  const verificationMethod = campaign?.config?.verificationMethod || 'taco_bell_instant_win';
+  const mobileLabel = region.id === 'US' ? 'US mobile number' : 'Mobile number';
+  const productLabel = brand === 'Taco Bell' ? 'Menu item' : 'Product';
+  const smsLegal = region.id === 'US'
+    ? 'By continuing you agree to the promotion terms. A one-time code will be sent to your US mobile.'
+    : 'By continuing you agree to the promotion terms. A one-time code will be sent to your Australian mobile.';
 
   const [step, setStep] = useState(STEPS.FORM);
   const [error, setError] = useState('');
@@ -57,7 +63,9 @@ export default function TacoBellEntryForm({ campaign, onComplete }) {
       return;
     }
     if (!menuItem) {
-      setError('Select the menu item you purchased');
+      setError(brand === 'Taco Bell'
+        ? 'Select the menu item you purchased'
+        : 'Select the product you purchased');
       return;
     }
     if (!isValidTacoBellReceiptTail(receiptTail)) {
@@ -98,7 +106,7 @@ export default function TacoBellEntryForm({ campaign, onComplete }) {
         productDescription: menuItem,
         storeName,
         receiptSource: 'manual',
-        verificationMethod: TACO_BELL_VERIFICATION_METHOD,
+        verificationMethod,
       });
       if (outcome?.claimId) {
         setReveal(outcome);
@@ -121,7 +129,7 @@ export default function TacoBellEntryForm({ campaign, onComplete }) {
     <TacoBellEntryShell landingSrc={landingSrc} showLanding={showLanding}>
       {step === STEPS.FORM && (
         <div className="taco-bell-form">
-          <p className="taco-bell-kicker">Taco Bell · United States</p>
+          <p className="taco-bell-kicker">{brand} · {region.label}</p>
           <h1 className="taco-bell-title">Instant Win</h1>
           <p className="taco-bell-lede">Enter your details to reveal your prize.</p>
 
@@ -139,7 +147,7 @@ export default function TacoBellEntryForm({ campaign, onComplete }) {
             />
           </div>
           <div className="taco-bell-field">
-            <label htmlFor="tb-mobile">US mobile number</label>
+            <label htmlFor="tb-mobile">{mobileLabel}</label>
             <input
               id="tb-mobile"
               type="tel"
@@ -154,7 +162,7 @@ export default function TacoBellEntryForm({ campaign, onComplete }) {
             <div className="taco-bell-store">{storeName}</div>
           </div>
           <div className="taco-bell-field">
-            <label htmlFor="tb-item">Menu item</label>
+            <label htmlFor="tb-item">{productLabel}</label>
             <select
               id="tb-item"
               value={menuItem}
@@ -191,15 +199,13 @@ export default function TacoBellEntryForm({ campaign, onComplete }) {
             <span>{otpSending ? 'Sending code…' : 'Verify & enter'}</span>
           </button>
 
-          <p className="taco-bell-legal">
-            By continuing you agree to the promotion terms. A one-time code will be sent to your US mobile.
-          </p>
+          <p className="taco-bell-legal">{smsLegal}</p>
         </div>
       )}
 
       {step === STEPS.OTP && (
         <div className="taco-bell-form">
-          <p className="taco-bell-kicker">Taco Bell · United States</p>
+          <p className="taco-bell-kicker">{brand} · {region.label}</p>
           <h1 className="taco-bell-title">Verify your mobile</h1>
           <p className="taco-bell-lede">Enter the code sent to {mobile}</p>
 

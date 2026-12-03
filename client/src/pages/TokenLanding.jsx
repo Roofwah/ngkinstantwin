@@ -19,6 +19,7 @@ import { AUDI_CAMPAIGN_ID } from '../campaigns/audi';
 import { CASTROL_CAMPAIGN_ID } from '../campaigns/castrol';
 import { HANKOOK_CAMPAIGN_ID } from '../campaigns/hankook';
 import { TACO_BELL_CAMPAIGN_ID } from '../campaigns/tacoBell';
+import { MONSTER_CAMPAIGN_ID } from '../campaigns/monster';
 import { GUINNESS_CAMPAIGN_ID } from '../campaigns/guinness';
 import { LOVES_CAMPAIGN_ID } from '../campaigns/loves';
 import { HOKA_CAMPAIGN_ID } from '../campaigns/hokaCotswold';
@@ -177,7 +178,7 @@ export default function TokenLanding() {
   if (campaignId === HANKOOK_CAMPAIGN_ID) {
     return <HankookEntryForm campaign={tokenData.campaign} onComplete={handleComplete} />;
   }
-  if (campaignId === TACO_BELL_CAMPAIGN_ID) {
+  if (campaignId === TACO_BELL_CAMPAIGN_ID || campaignId === MONSTER_CAMPAIGN_ID) {
     return <TacoBellEntryForm campaign={tokenData.campaign} onComplete={handleComplete} />;
   }
   if (campaignId === GUINNESS_CAMPAIGN_ID) {

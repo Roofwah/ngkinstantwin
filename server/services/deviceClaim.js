@@ -43,6 +43,10 @@ const {
   isTacoBellVerificationMethod,
 } = require('../lib/tacoBellCampaign');
 const {
+  validateMonsterEntryPayload,
+  isMonsterVerificationMethod,
+} = require('../lib/monsterCampaign');
+const {
   validateGuinnessEntryPayload,
   isGuinnessVerificationMethod,
 } = require('../lib/guinnessCampaign');
@@ -65,6 +69,7 @@ function isCrosswordEntry(method) {
     || isSmirnoffVerificationMethod(method)
     || isHankookVerificationMethod(method)
     || isTacoBellVerificationMethod(method)
+    || isMonsterVerificationMethod(method)
     || isGuinnessVerificationMethod(method)
     || isLovesVerificationMethod(method);
 }
@@ -271,6 +276,8 @@ function createClaimWithReceipt({
     validated = validateHankookEntryPayload(body, campaign, deviceRow, campaignBrandOptions(campaign));
   } else if (isTacoBellVerificationMethod(body.verificationMethod)) {
     validated = validateTacoBellEntryPayload(body, campaign, deviceRow, campaignBrandOptions(campaign));
+  } else if (isMonsterVerificationMethod(body.verificationMethod)) {
+    validated = validateMonsterEntryPayload(body, campaign, deviceRow, campaignBrandOptions(campaign));
   } else if (isGuinnessVerificationMethod(body.verificationMethod)) {
     validated = validateGuinnessEntryPayload(body, campaign, deviceRow);
   } else if (isLovesVerificationMethod(body.verificationMethod)) {
