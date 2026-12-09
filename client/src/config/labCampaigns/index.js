@@ -3,6 +3,7 @@ import fordDisplayLab from './ford-display-lab';
 import hankook from './hankook';
 import tacoBell from './taco-bell';
 import monster from './monster';
+import guinness from './guinness';
 import polaris from './polaris';
 
 /** Registry of lab presenter configs — add one file per promotional program. */
@@ -12,6 +13,7 @@ const LAB_CAMPAIGNS = {
   hankook,
   'taco-bell': tacoBell,
   monster,
+  guinness,
   polaris,
 };
 
