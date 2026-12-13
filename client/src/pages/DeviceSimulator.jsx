@@ -57,16 +57,16 @@ const CAMPAIGN_UI = {
     sub: 'NGK / NTK / KYB',
     color: '#e86600',
     idleVideo: '/campaigns/niterra/ngk.mp4',
+    idleFallback: '/campaigns/niterra/scan.jpg',
     qrBg: '/campaigns/niterra/scan.jpg',
-    slides: [
-      { headline: 'UP TO $500', sub: 'In prizes to be won', src: '/campaigns/niterra/slide3.jpg' },
-    ],
+    slides: [],
     faq: [
       { q: 'Campaign', a: 'Niterra Instant Win — NGK, NTK & KYB products at participating stores.' },
       { q: 'Start date', a: '1 July 2026' },
       { q: 'End date', a: '31 August 2026' },
       { q: 'How to enter', a: 'Purchase any eligible NGK, NTK or KYB product from a participating store. Ask staff to issue a QR code on this device, then scan with your phone.' },
       { q: 'Prizes', a: 'Instant win: NGK Racing Cap or KYB Workshop Cap. All other valid entries receive a weekly draw entry.' },
+      { q: 'On device', a: 'Idle loops the Niterra video. Double tap for QR to /enter/repco.' },
     ],
   },
   'ford-2026': {
