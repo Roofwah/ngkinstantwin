@@ -4,7 +4,11 @@
  */
 
 export const PRESENTATION_CONTACT = {
+  name: 'Chris Scott',
+  title: 'Founder / Director',
   email: 'chris@flowmarketing.com.au',
+  phone: '+614 1515 5930',
+  phoneHref: 'tel:+61415155930',
   mailto: 'mailto:chris@flowmarketing.com.au?subject=PUK%20inquiry',
   ctaLabel: 'Enquire now',
   brandLabel: 'Flow MKTG',
@@ -69,7 +73,7 @@ export const VALUE_PROPOSITIONS = [
     id: 'lets-talk',
     number: '07',
     heading: "Let's Talk",
-    statement: 'Discover what PUK could do for your business.',
+    statement: 'Chris Scott\nFounder / Director',
     holdMs: 9500,
     showContact: true,
   },

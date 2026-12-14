@@ -271,17 +271,22 @@ export default function ValuePropositionCycle({ active, onClose }) {
           </button>
 
           {showContact && (
-            <p className="sp-vp__cta-line">
+            <div className="sp-vp__cta-line">
               <a
                 className="sp-vp__cta"
                 href={PRESENTATION_CONTACT.mailto}
                 onClick={(e) => e.stopPropagation()}
               >
-                {PRESENTATION_CONTACT.ctaLabel}
+                {PRESENTATION_CONTACT.email}
               </a>
-              {' '}
-              <span className="sp-vp__cta-brand">{PRESENTATION_CONTACT.brandLabel}</span>
-            </p>
+              <a
+                className="sp-vp__cta sp-vp__cta--phone"
+                href={PRESENTATION_CONTACT.phoneHref}
+                onClick={(e) => e.stopPropagation()}
+              >
+                {PRESENTATION_CONTACT.phone}
+              </a>
+            </div>
           )}
         </div>
       </div>

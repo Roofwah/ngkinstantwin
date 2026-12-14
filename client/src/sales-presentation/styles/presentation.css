@@ -442,6 +442,9 @@
 .sp-vp__cta-line {
   pointer-events: auto;
   margin: 16px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   font-size: clamp(0.95rem, 3.2vw, 1.05rem);
   font-weight: 650;
   letter-spacing: 0.01em;
