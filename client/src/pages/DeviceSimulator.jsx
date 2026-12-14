@@ -245,8 +245,6 @@ const CAMPAIGN_UI = {
     color: '#0EB251',
     idleVideo: '/campaigns/coopers/coopers.mp4',
     idleFallback: '/campaigns/coopers/bg.jpg',
-    idleVideoFit: 'contain',
-    idleVideoPosition: 'center top',
     qrBg: '/campaigns/coopers/bg.jpg',
     qrPadBg: '#ffffff',
     slides: [],
@@ -2110,7 +2108,6 @@ function IdleSlideshow({ campaign, tapPending }) {
             width: '100%', height: '100%',
             objectFit: idleVideoFit,
             objectPosition: idleVideoPosition,
-            background: '#0EB251',
             pointerEvents: 'none',
             zIndex: 1,
           }}
