@@ -480,7 +480,21 @@ export default function PresentationPlayer({
 
           {!exploreActive && (
             <div className="sp-explore-wrap">
-              <button type="button" className="sp-explore-btn" onClick={startExplore}>
+              {deviceState === STATE.IDLE || deviceState === STATE.GENERATING ? (
+                <button
+                  type="button"
+                  className="sp-explore-btn"
+                  disabled={deviceState === STATE.GENERATING}
+                  onClick={handleGenerate}
+                >
+                  {deviceState === STATE.GENERATING ? 'Issuing QR…' : 'Show entry QR'}
+                </button>
+              ) : (
+                <button type="button" className="sp-explore-btn" onClick={resetQr}>
+                  Back to idle
+                </button>
+              )}
+              <button type="button" className="sp-explore-btn sp-explore-btn--ghost" onClick={startExplore}>
                 Explore PUK +
               </button>
             </div>
