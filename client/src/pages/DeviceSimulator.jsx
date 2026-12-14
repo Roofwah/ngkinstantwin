@@ -245,6 +245,8 @@ const CAMPAIGN_UI = {
     color: '#0EB251',
     idleVideo: '/campaigns/coopers/coopers.mp4',
     idleFallback: '/campaigns/coopers/bg.jpg',
+    idleVideoFit: 'contain',
+    idleVideoPosition: 'center top',
     qrBg: '/campaigns/coopers/bg.jpg',
     qrPadBg: '#ffffff',
     slides: [],
@@ -299,6 +301,8 @@ function mergeCampaign(apiCampaign) {
     slides: ui.slides || [{ headline: apiCampaign.name, sub: apiCampaign.tagline || '' }],
     idleVideo: ui.idleVideo || apiCampaign.config?.idleVideoUrl || null,
     idleVideoStart: ui.idleVideoStart ?? apiCampaign.config?.idleVideoStart ?? 0,
+    idleVideoFit: ui.idleVideoFit || apiCampaign.config?.idleVideoFit || 'cover',
+    idleVideoPosition: ui.idleVideoPosition || apiCampaign.config?.idleVideoPosition || 'center',
     idleFallback: ui.idleFallback || apiCampaign.config?.idleFallbackUrl || null,
     qrBg: ui.qrBg || apiCampaign.config?.qrBgUrl || null,
     qrFgColor: ui.qrFgColor || apiCampaign.config?.qrFgColor || null,
@@ -1982,6 +1986,8 @@ function IdleSlideshow({ campaign, tapPending }) {
   const idleVideo = campaign.idleVideo;
   const idleFallback = campaign.idleFallback;
   const idleVideoStart = campaign.idleVideoStart || 0;
+  const idleVideoFit = campaign.idleVideoFit || 'cover';
+  const idleVideoPosition = campaign.idleVideoPosition || 'center';
   const videoOnly = campaign.slides.length === 0;
   const showIdleVideo = Boolean(idleVideo && !videoFailed && (videoOnly || playingVideo));
 
@@ -2102,7 +2108,9 @@ function IdleSlideshow({ campaign, tapPending }) {
           style={{
             position: 'absolute', inset: 0,
             width: '100%', height: '100%',
-            objectFit: 'cover',
+            objectFit: idleVideoFit,
+            objectPosition: idleVideoPosition,
+            background: '#0EB251',
             pointerEvents: 'none',
             zIndex: 1,
           }}
