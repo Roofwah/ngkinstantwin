@@ -11,6 +11,7 @@ import { HANKOOK_CAMPAIGN_ID } from '../campaigns/hankook';
 import { TACO_BELL_CAMPAIGN_ID } from '../campaigns/tacoBell';
 import { MONSTER_CAMPAIGN_ID } from '../campaigns/monster';
 import { GUINNESS_CAMPAIGN_ID } from '../campaigns/guinness';
+import { COOPERS_CAMPAIGN_ID } from '../campaigns/coopers';
 import { LOVES_CAMPAIGN_ID } from '../campaigns/loves';
 import { POLARIS_CAMPAIGN_ID } from '../campaigns/polaris';
 
@@ -45,6 +46,8 @@ export default function InstantWinDirect() {
     if (campaignParam === NITERRA_CAMPAIGN_ID || campaignParam === FORD_CAMPAIGN_ID
       || campaignParam === CASTROL_CAMPAIGN_ID || campaignParam === HANKOOK_CAMPAIGN_ID
       || campaignParam === TACO_BELL_CAMPAIGN_ID || campaignParam === MONSTER_CAMPAIGN_ID
+      || campaignParam === GUINNESS_CAMPAIGN_ID || campaignParam === COOPERS_CAMPAIGN_ID
+      || campaignParam === LOVES_CAMPAIGN_ID
       || campaignParam === POLARIS_CAMPAIGN_ID) return;
     getDeviceConfig(deviceCode)
       .then(data => {
@@ -119,6 +122,14 @@ export default function InstantWinDirect() {
     if (labSession) qs.set('labSession', labSession);
     const suffix = qs.toString() ? `?${qs.toString()}` : '';
     return <Navigate to={`/enter/guinness${suffix}`} replace />;
+  }
+
+  if (campaignParam === COOPERS_CAMPAIGN_ID) {
+    const qs = new URLSearchParams();
+    if (deviceCode !== DEFAULT_DEVICE) qs.set('device', deviceCode);
+    if (labSession) qs.set('labSession', labSession);
+    const suffix = qs.toString() ? `?${qs.toString()}` : '';
+    return <Navigate to={`/enter/coopers${suffix}`} replace />;
   }
 
   if (campaignParam === LOVES_CAMPAIGN_ID) {

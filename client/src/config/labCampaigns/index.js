@@ -4,6 +4,7 @@ import hankook from './hankook';
 import tacoBell from './taco-bell';
 import monster from './monster';
 import guinness from './guinness';
+import coopers from './coopers';
 import polaris from './polaris';
 
 /** Registry of lab presenter configs — add one file per promotional program. */
@@ -14,6 +15,7 @@ const LAB_CAMPAIGNS = {
   'taco-bell': tacoBell,
   monster,
   guinness,
+  coopers,
   polaris,
 };
 

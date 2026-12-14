@@ -145,6 +145,7 @@ const CAMPAIGN_PHONE_ENTRY_PATH = {
   'taco-bell-2026': '/enter/taco-bell',
   'monster-2026': '/enter/monster',
   'guinness-2026': '/enter/guinness',
+  'coopers-2026': '/enter/coopers',
   'loves-2026': '/enter/loves',
 };
 

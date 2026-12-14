@@ -22,6 +22,7 @@ const CAMPAIGN_ENTER_PATH = {
   'taco-bell-2026': '/enter/taco-bell',
   'monster-2026': '/enter/monster',
   'guinness-2026': '/enter/guinness',
+  'coopers-2026': '/enter/coopers',
   'loves-2026': '/enter/loves',
   'polaris-2026': '/enter/polaris',
 };
@@ -237,6 +238,21 @@ const CAMPAIGN_UI = {
       { q: 'How to enter', a: 'Scan the PUK QR, enter your name and mobile, verify, and reveal.' },
       { q: 'Prizes', a: 'Guinness Bag, Beanie, Cap, Scarf, or Umbrella.' },
       { q: 'On device', a: 'Idle loops Guinness art. Double tap for QR to /enter/guinness.' },
+    ],
+  },
+  'coopers-2026': {
+    sub: 'Coopers Instant Win',
+    color: '#0EB251',
+    idleVideo: '/campaigns/coopers/coopers.mp4',
+    idleFallback: '/campaigns/coopers/bg.jpg',
+    qrBg: '/campaigns/coopers/bg.jpg',
+    qrPadBg: '#ffffff',
+    slides: [],
+    faq: [
+      { q: 'Campaign', a: 'Coopers Instant Win at Coopers Alehouse — ask staff for a QR and scan to play.' },
+      { q: 'How to enter', a: 'Scan the PUK QR, enter your name and mobile, verify, and reveal.' },
+      { q: 'Prizes', a: 'Coopers Cap, Hat, or Socks.' },
+      { q: 'On device', a: 'Idle loops Coopers video. Double tap for QR to /enter/coopers.' },
     ],
   },
   'loves-2026': {

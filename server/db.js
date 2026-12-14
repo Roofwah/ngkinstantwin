@@ -543,6 +543,43 @@ const DEMO_CAMPAIGNS = [
     },
   },
   {
+    id: 'coopers-2026',
+    name: 'Coopers Instant Win',
+    brand: 'Coopers',
+    tagline: 'Coopers Instant Win',
+    mechanic: 'Ask staff for a QR and scan to play',
+    startDate: '2026-01-01',
+    endDate: '2026-12-31',
+    config: {
+      themeColor: '#0EB251',
+      region: 'AU',
+      entryVariant: 'coopers-instant-win',
+      entryPath: '/enter/coopers',
+      verificationMethod: 'coopers_instant_win',
+      eligibleBrands: ['Coopers'],
+      defaultStoreName: 'Coopers Alehouse',
+      defaultStoreCode: 'coopers-alehouse',
+      retailer: 'Coopers Alehouse',
+      idleVideoUrl: '/campaigns/coopers/coopers.mp4',
+      qrBgUrl: '/campaigns/coopers/bg.jpg',
+      qrPadBg: '#ffffff',
+      formArtUrl: '/campaigns/coopers/bg.jpg',
+      landingHeroUrl: '/campaigns/coopers/bg.jpg',
+      heroImageUrl: '/campaigns/coopers/bg.jpg',
+      demoControl: {
+        enabled: true,
+        winEvery: 1,
+        sweepstakesOnLose: false,
+        claimOffset: 0,
+        prizes: [
+          { name: 'Coopers Cap', value: 35, qty: 40, image: '/campaigns/coopers/cap.png' },
+          { name: 'Coopers Hat', value: 40, qty: 40, image: '/campaigns/coopers/hat.png' },
+          { name: 'Coopers Socks', value: 25, qty: 40, image: '/campaigns/coopers/socks.png' },
+        ],
+      },
+    },
+  },
+  {
     id: 'loves-2026',
     name: 'Loves Instant Win',
     brand: 'Loves',
@@ -739,6 +776,13 @@ for (const c of DEMO_CAMPAIGNS) {
                           claimOffset: prev.demoControl?.claimOffset || 0,
                         },
                       }
+                    : c.id === 'coopers-2026' && c.config.demoControl
+                    ? {
+                        demoControl: {
+                          ...c.config.demoControl,
+                          claimOffset: prev.demoControl?.claimOffset || 0,
+                        },
+                      }
                     : c.id === 'loves-2026' && c.config.demoControl
                       ? {
                           demoControl: {
@@ -765,6 +809,7 @@ for (const c of DEMO_CAMPAIGNS) {
     'taco-bell-2026',
     'monster-2026',
     'guinness-2026',
+    'coopers-2026',
     'loves-2026',
     'polaris-2026',
     'smirnoff-2026',

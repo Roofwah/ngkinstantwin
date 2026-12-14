@@ -51,6 +51,10 @@ const {
   isGuinnessVerificationMethod,
 } = require('../lib/guinnessCampaign');
 const {
+  validateCoopersEntryPayload,
+  isCoopersVerificationMethod,
+} = require('../lib/coopersCampaign');
+const {
   validateLovesEntryPayload,
   isLovesVerificationMethod,
 } = require('../lib/lovesCampaign');
@@ -71,6 +75,7 @@ function isCrosswordEntry(method) {
     || isTacoBellVerificationMethod(method)
     || isMonsterVerificationMethod(method)
     || isGuinnessVerificationMethod(method)
+    || isCoopersVerificationMethod(method)
     || isLovesVerificationMethod(method);
 }
 
@@ -280,6 +285,8 @@ function createClaimWithReceipt({
     validated = validateMonsterEntryPayload(body, campaign, deviceRow, campaignBrandOptions(campaign));
   } else if (isGuinnessVerificationMethod(body.verificationMethod)) {
     validated = validateGuinnessEntryPayload(body, campaign, deviceRow);
+  } else if (isCoopersVerificationMethod(body.verificationMethod)) {
+    validated = validateCoopersEntryPayload(body, campaign, deviceRow);
   } else if (isLovesVerificationMethod(body.verificationMethod)) {
     validated = validateLovesEntryPayload(body, campaign, deviceRow);
   } else {

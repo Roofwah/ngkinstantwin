@@ -100,6 +100,17 @@ function winnerEmailBranding(claim) {
       defaultStore: store,
     };
   }
+  if (claim?.campaignId === 'coopers-2026') {
+    const store = claim.storeName || 'Coopers Alehouse';
+    return {
+      kicker: 'COOPERS INSTANT WIN',
+      title: 'Instant Winner',
+      subject: 'Coopers Instant Winner',
+      accent: '#0EB251',
+      buttonText: '#ffffff',
+      defaultStore: store,
+    };
+  }
   if (claim?.campaignId === 'loves-2026') {
     const store = claim.storeName || 'Loves Travel Stop Rock Falls IL';
     return {
@@ -179,9 +190,11 @@ function winnerSmsBody(claim) {
           ? HOKA_STORE_NAME
           : claim?.campaignId === 'guinness-2026'
             ? 'Shamrock Arms'
-            : claim?.campaignId === 'loves-2026'
-              ? 'Loves Travel Stop Rock Falls IL'
-              : 'Demo Store');
+            : claim?.campaignId === 'coopers-2026'
+              ? 'Coopers Alehouse'
+              : claim?.campaignId === 'loves-2026'
+                ? 'Loves Travel Stop Rock Falls IL'
+                : 'Demo Store');
   const prizeLine = (isAudiClaim(claim) || isFordClaim(claim) || isPolarisClaim(claim))
     ? `You've won ${isAudiClaim(claim) ? audiPrizeLabel(claim) : publicPrizeLabel(claim)} at ${store}.`
     : `You've won ${claim.prizeName} at ${store}.`;

@@ -15,6 +15,7 @@ import HankookInstantWinEnter from './pages/HankookInstantWinEnter';
 import TacoBellInstantWinEnter from './pages/TacoBellInstantWinEnter';
 import MonsterInstantWinEnter from './pages/MonsterInstantWinEnter';
 import GuinnessInstantWinEnter from './pages/GuinnessInstantWinEnter';
+import CoopersInstantWinEnter from './pages/CoopersInstantWinEnter';
 import LovesInstantWinEnter from './pages/LovesInstantWinEnter';
 import PolarisInstantWinEnter from './pages/PolarisInstantWinEnter';
 import DeviceSimulator from './pages/DeviceSimulator';
@@ -62,6 +63,7 @@ export default function App() {
         <Route path="/enter/taco-bell"      element={<TacoBellInstantWinEnter />} />
         <Route path="/enter/monster"        element={<MonsterInstantWinEnter />} />
         <Route path="/enter/guinness"       element={<GuinnessInstantWinEnter />} />
+        <Route path="/enter/coopers"        element={<CoopersInstantWinEnter />} />
         <Route path="/enter/loves"          element={<LovesInstantWinEnter />} />
         <Route path="/enter/polaris"        element={<PolarisInstantWinEnter />} />
         <Route path="/demo/device"         element={<DeviceSimulator />} />
