@@ -72,6 +72,8 @@ export default function PresentationPlayer({
   const qrCanvasRef = useRef(null);
   const lcdCompositeRef = useRef(null);
   const qrBgImageRef = useRef(null);
+  const lastStageTapRef = useRef(0);
+  const stagePointerRef = useRef(null);
   stateRef.current = deviceState;
 
   const campaign = useMemo(() => {
@@ -224,16 +226,46 @@ export default function PresentationPlayer({
     }
   }, [campaign?.id, stopAll]);
 
-  const handleScreenActivate = useCallback(() => {
-    if (deviceState === STATE.IDLE) {
+  const toggleQrFromTap = useCallback(() => {
+    if (stateRef.current === STATE.IDLE) {
       handleGenerate();
       return;
     }
-    if (deviceState === STATE.READY || deviceState === STATE.SCANNED
-      || deviceState === STATE.REDEEMED || deviceState === STATE.ERROR) {
+    if (stateRef.current === STATE.READY || stateRef.current === STATE.SCANNED
+      || stateRef.current === STATE.REDEEMED || stateRef.current === STATE.ERROR) {
       resetQr();
     }
-  }, [deviceState, handleGenerate, resetQr]);
+  }, [handleGenerate, resetQr]);
+
+  /** Double-tap the stage (firmware-style) — works even when orbit has turned the LCD away. */
+  const handleStagePointerDown = useCallback((e) => {
+    if (exploreActive) return;
+    stagePointerRef.current = {
+      x: e.clientX,
+      y: e.clientY,
+      t: Date.now(),
+    };
+  }, [exploreActive]);
+
+  const handleStagePointerUp = useCallback((e) => {
+    if (exploreActive) return;
+    if (e.target?.closest?.('button, a')) return;
+    const start = stagePointerRef.current;
+    stagePointerRef.current = null;
+    if (!start) return;
+    const dx = Math.abs(e.clientX - start.x);
+    const dy = Math.abs(e.clientY - start.y);
+    const dt = Date.now() - start.t;
+    if (dx > 12 || dy > 12 || dt > 400) return;
+
+    const now = Date.now();
+    if (now - lastStageTapRef.current < 380) {
+      lastStageTapRef.current = 0;
+      toggleQrFromTap();
+      return;
+    }
+    lastStageTapRef.current = now;
+  }, [exploreActive, toggleQrFromTap]);
 
   const tokenUrl = tokenData
     ? (tokenData.url || `${window.location.origin}/t/${tokenData.token}`)
@@ -432,12 +464,16 @@ export default function PresentationPlayer({
             )}
           </header>
 
-          <div className="sp-stage" role="main">
+          <div
+            className="sp-stage"
+            role="main"
+            onPointerDown={handleStagePointerDown}
+            onPointerUp={handleStagePointerUp}
+          >
             <div className="sp-stage__inner">
               <PukModelViewer
                 active
                 screenMedia={screenMedia}
-                onScreenActivate={handleScreenActivate}
               />
             </div>
           </div>
