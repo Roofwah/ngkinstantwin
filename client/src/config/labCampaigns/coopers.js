@@ -46,9 +46,9 @@ export default {
     outcomeNoWin: 'Thanks for playing',
   },
   prizePresentation: {
-    tier1: 'Coopers Cap',
-    tier2: 'Coopers Hat',
-    tier3: 'Coopers Socks',
+    tier1: 'Green Jersey',
+    tier2: 'Ochre Jersey',
+    tier3: 'Cycle Cap / Cycle Socks',
     noWin: 'Thanks for playing',
   },
   journeyStages: PHONE_ENTRY_JOURNEY_STAGES,

@@ -251,7 +251,7 @@ const CAMPAIGN_UI = {
     faq: [
       { q: 'Campaign', a: 'Coopers Instant Win at Coopers Alehouse — ask staff for a QR and scan to play.' },
       { q: 'How to enter', a: 'Scan the PUK QR, enter your name and mobile, verify, and reveal.' },
-      { q: 'Prizes', a: 'Coopers Cap, Hat, or Socks.' },
+      { q: 'Prizes', a: 'Green Jersey, Ochre Jersey, Cycle Cap, or Cycle Socks.' },
       { q: 'On device', a: 'Idle loops Coopers video. Double tap for QR to /enter/coopers.' },
     ],
   },

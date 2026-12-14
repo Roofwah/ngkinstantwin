@@ -30,17 +30,19 @@ export function isCoopersWin(result) {
 }
 
 export const COOPERS_PRIZE_IMAGES = {
-  'Coopers Cap': '/campaigns/coopers/cap.png',
-  'Coopers Hat': '/campaigns/coopers/hat.png',
-  'Coopers Socks': '/campaigns/coopers/socks.png',
+  'Green Jersey': '/campaigns/coopers/green.png',
+  'Ochre Jersey': '/campaigns/coopers/ochre.png',
+  'Cycle Socks': '/campaigns/coopers/socks.png',
+  'Cycle Cap': '/campaigns/coopers/cap.png',
 };
 
 export function coopersPrizeImage(prizeName) {
   if (!prizeName) return null;
   if (COOPERS_PRIZE_IMAGES[prizeName]) return COOPERS_PRIZE_IMAGES[prizeName];
   const key = String(prizeName).toLowerCase();
-  if (key.includes('cap')) return COOPERS_PRIZE_IMAGES['Coopers Cap'];
-  if (key.includes('hat')) return COOPERS_PRIZE_IMAGES['Coopers Hat'];
-  if (key.includes('sock')) return COOPERS_PRIZE_IMAGES['Coopers Socks'];
+  if (key.includes('green')) return COOPERS_PRIZE_IMAGES['Green Jersey'];
+  if (key.includes('ochre')) return COOPERS_PRIZE_IMAGES['Ochre Jersey'];
+  if (key.includes('sock')) return COOPERS_PRIZE_IMAGES['Cycle Socks'];
+  if (key.includes('cap')) return COOPERS_PRIZE_IMAGES['Cycle Cap'];
   return null;
 }

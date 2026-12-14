@@ -572,9 +572,10 @@ const DEMO_CAMPAIGNS = [
         sweepstakesOnLose: false,
         claimOffset: 0,
         prizes: [
-          { name: 'Coopers Cap', value: 35, qty: 40, image: '/campaigns/coopers/cap.png' },
-          { name: 'Coopers Hat', value: 40, qty: 40, image: '/campaigns/coopers/hat.png' },
-          { name: 'Coopers Socks', value: 25, qty: 40, image: '/campaigns/coopers/socks.png' },
+          { name: 'Green Jersey', value: 80, qty: 40, image: '/campaigns/coopers/green.png' },
+          { name: 'Ochre Jersey', value: 80, qty: 40, image: '/campaigns/coopers/ochre.png' },
+          { name: 'Cycle Socks', value: 25, qty: 40, image: '/campaigns/coopers/socks.png' },
+          { name: 'Cycle Cap', value: 35, qty: 40, image: '/campaigns/coopers/cap.png' },
         ],
       },
     },
