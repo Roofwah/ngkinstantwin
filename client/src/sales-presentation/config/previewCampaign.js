@@ -11,6 +11,8 @@ export const PREVIEW_CAMPAIGNS = {
     idleVideo: '/campaigns/guinness/guinness.mp4',
     idleFallback: '/campaigns/guinness/bg.jpg',
     qrBg: '/campaigns/guinness/bg.jpg',
+    qrFgColor: '#ffffff',
+    qrPadBg: 'transparent',
     enterPath: '/enter/guinness',
   },
   coopers: {
@@ -20,6 +22,7 @@ export const PREVIEW_CAMPAIGNS = {
     idleVideo: '/campaigns/coopers/coopers.mp4',
     idleFallback: '/campaigns/coopers/bg.jpg',
     qrBg: '/campaigns/coopers/bg.jpg',
+    qrPadBg: '#ffffff',
     enterPath: '/enter/coopers',
   },
   loves: {
@@ -29,6 +32,8 @@ export const PREVIEW_CAMPAIGNS = {
     idleVideo: '/campaigns/loves/loves.mp4',
     idleFallback: '/campaigns/loves/bg.jpg',
     qrBg: '/campaigns/loves/bg.jpg',
+    qrFgColor: '#ffffff',
+    qrPadBg: 'transparent',
     enterPath: '/enter/loves',
   },
   'taco-bell': {
@@ -38,6 +43,7 @@ export const PREVIEW_CAMPAIGNS = {
     idleVideo: '/campaigns/taco-bell/tbell.mp4',
     idleFallback: '/campaigns/taco-bell/bg.jpg',
     qrBg: '/campaigns/taco-bell/bg.jpg',
+    qrPadBg: '#ffffff',
     enterPath: '/enter/taco-bell',
   },
 };

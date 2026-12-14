@@ -68,11 +68,13 @@ export async function verifyOtp(mobile, code, region = 'AU') {
 
 // ─── Device / Token API ───────────────────────────────────────
 
-export async function issueToken(deviceCode) {
+export async function issueToken(deviceCode, campaignId) {
+  const body = { deviceCode };
+  if (campaignId) body.campaignId = campaignId;
   const res = await fetch(`${BASE}/device/issue-token`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ deviceCode }),
+    body: JSON.stringify(body),
   });
   return handleResponse(res);
 }
