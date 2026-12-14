@@ -13,6 +13,15 @@ export const PREVIEW_CAMPAIGNS = {
     qrBg: '/campaigns/guinness/bg.jpg',
     enterPath: '/enter/guinness',
   },
+  coopers: {
+    id: 'coopers-2026',
+    name: 'Coopers Instant Win',
+    exampleLabel: 'Coopers',
+    idleVideo: '/campaigns/coopers/coopers.mp4',
+    idleFallback: '/campaigns/coopers/bg.jpg',
+    qrBg: '/campaigns/coopers/bg.jpg',
+    enterPath: '/enter/coopers',
+  },
   loves: {
     id: 'loves-2026',
     name: 'Loves Instant Win',
@@ -36,6 +45,7 @@ export const PREVIEW_CAMPAIGNS = {
 /** Opaque share tokens → campaign key. */
 export const PRESENTATION_SHARE_HASHES = {
   d90d312df3e8d421fabde78ae73934a7: 'guinness',
+  c35d7f2537bef0a61886e373b0c7351f: 'coopers',
   '93d2a2afff61e2dd95454cd6ba4c54ea': 'loves',
   '2385795cf01c567aac22c12a58e7cef1': 'taco-bell',
 };
